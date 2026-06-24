@@ -1,29 +1,29 @@
 import { Tabs } from 'expo-router';
-import { FontAwesome } from '@expo/vector-icons';
-import React from 'react';
+import { Ionicons } from '@expo/vector-icons';
 
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
-import { FONT_MEDIUM, FONT_SEMIBOLD } from '@/constants/fonts';
+import { FONT_MEDIUM } from '@/constants/fonts';
 
-// Single starter tab. Add more <Tabs.Screen> entries (one per file you create in
-// this (tabs) folder) for each top-level destination your app needs.
+// Single destination: Home (water tracking). The droplet tab icon and sky tint
+// carry the product's hydration theme. The tab bar's default safe-area handling
+// keeps it clear of the home indicator.
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        tabBarLabelStyle: { fontFamily: FONT_MEDIUM },
-        headerTitleStyle: { fontFamily: FONT_SEMIBOLD },
+        tabBarActiveTintColor: '#0EA5E9',
+        tabBarLabelStyle: { fontFamily: FONT_MEDIUM, fontSize: 12 },
         headerShown: false,
+        tabBarStyle: {
+          backgroundColor: '#FFFFFF',
+          borderTopColor: '#F1F5F9',
+          borderTopWidth: 1,
+        },
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <FontAwesome name="home" size={28} color={color} />,
+          title: 'Accueil',
+          tabBarIcon: ({ color }) => <Ionicons name="water" size={24} color={color} />,
         }}
       />
     </Tabs>
